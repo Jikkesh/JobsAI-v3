@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Clock, MapPin, DollarSign, CheckCircle, Globe, Share2 } from "lucide-react";
 import { Link, useRoute } from "wouter";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ApplicationModal } from "@/components/ApplicationModal";
 
 export default function JobDetails() {
   const [, params] = useRoute("/jobs/:id");
   const jobId = params?.id ? parseInt(params.id) : 0;
   const job = jobs.find((j) => j.id === jobId);
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -59,7 +61,10 @@ export default function JobDetails() {
               <Button variant="outline" className="flex-1 md:flex-none border-border">
                 <Share2 className="w-4 h-4 mr-2" /> Share
               </Button>
-              <Button className="flex-1 md:flex-none bg-primary hover:bg-primary/90">
+              <Button 
+                className="flex-1 md:flex-none bg-primary hover:bg-primary/90"
+                onClick={() => setIsApplyModalOpen(true)}
+              >
                 Apply Now
               </Button>
             </div>
@@ -161,13 +166,23 @@ export default function JobDetails() {
                 <li className="flex items-center gap-2">🎓 Learning Stipend</li>
               </ul>
 
-              <Button className="w-full mt-8 bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-12">
+              <Button 
+                className="w-full mt-8 bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-12"
+                onClick={() => setIsApplyModalOpen(true)}
+              >
                 Apply for this Job
               </Button>
             </div>
           </div>
         </div>
       </div>
+
+      <ApplicationModal 
+        isOpen={isApplyModalOpen} 
+        onClose={() => setIsApplyModalOpen(false)} 
+        jobTitle={job.title}
+        companyName={job.company}
+      />
     </div>
   );
 }
