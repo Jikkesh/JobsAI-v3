@@ -1,0 +1,92 @@
+# AI Code Generator Prompt for JobsAI
+
+**Role:** Act as an expert Full Stack Developer and UI/UX Designer with a focus on building premium, high-performance web applications.
+
+**Goal:** Build a complete, production-ready Next.js application called "JobsAI" - a premium job board for AI and remote careers. The app must be visually stunning, responsive, and optimized for SEO.
+
+## 1. Technology Stack
+- **Framework:** Next.js 14+
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
+- **Fonts:** Inter or Outfit (via `next/font/google`)
+- **Components:** Modular, reusable components.
+
+## 2. Design Aesthetics (Critical)
+- **Theme:** Modern, clean, and "Premium". Use a refined color palette
+- **Visuals:** Implement "Glassmorphism" effects (blur backgrounds), subtle gradients, and soft shadows
+- **Interactions:** Smooth hover effects on cards and buttons. Micro-animations for transitions
+- **Typography:** Clean hierarchy. Large, bold headings for impact. Readable body text
+- **Responsiveness:** Mobile-first design. Must look perfect on all devices
+
+## 3. Core Features & Routes
+
+### A. Navigation (`components/layout/Navbar.tsx`)
+- Sticky, glass-effect navbar.
+- **Logo:** "JobsAI" (Text with styled accent).
+- **Links:**
+  - Home (`/`)
+  - AI Jobs (`/search`)
+  - AI Tools (`/tools`)
+  - Blogs (`/blog`)
+  - Contact (`/contact`)
+- **Mobile Menu:** Hamburger menu for smaller screens.
+
+### B. Home Page (`app/page.tsx`)
+- **Hero Section:** Large, impactful headline ("Find Your Dream AI Job"), subheadline, and a central Search Bar (Keyword + Location).
+- **Featured Categories:** Grid of cards (Remote, AI, Engineering, Internship) with icons.
+- **Latest Jobs:** List of 5-6 recent high-quality jobs.
+- **Social Proof:** "Trusted by top companies" section with logos.
+
+### C. Search Page - **Server Component**
+- **Layout:** Sidebar (Filters) + Main Content (Job List).
+- **SSR:** Fetch jobs server-side based on URL search params (`?q=...&location=...`).
+- **Filters:** Keyword, Location, Category (Remote, Fresher, etc.), Job Type (Full-time, Contract), Experience Level, Salary Range.
+- **Job Card:** Beautifully designed card showing:
+  - Company Logo (placeholder), Job Title, Company Name.
+  - Tags (Remote, $100k+, etc.).
+  - "Apply Now" button.
+  - Posted date (e.g., "2 days ago").
+- **SEO:** Dynamic metadata based on filters (e.g., Title: "Remote AI Jobs | JobsAI").
+
+### D. Category Pages
+- Dedicated pages for specific categories: `remote`, `fresher`, `internship`, `ai`.
+- Similar layout to Search page but pre-filtered.
+- Custom header with icon and description for each category.
+
+### F. AI Tools
+- Static page showcasing tools for job seekers.
+- **Tools Grid:**
+  - "ATS Beater Resume Scanner"
+  - "Best Resume Generator" 
+  - "AI Interview Helper"
+- **Status:** Mark them as "Coming Soon" or "Beta" with a "Notify Me" button.
+
+### G. Blog & Resources Section
+- **Blog Home:**
+  - Featured Article (Large card at top).
+  - Grid of recent articles.
+  - Sidebar with "Popular Posts", "Newsletter Signup", "Interview Questions", "Hiring Process", "Comparisons".
+  - Search bar for articles.
+- **Dynamic Content Pages (SEO Goldmines):**
+  1.  **Interview Questions (`app/interview-questions/[skill]/page.tsx`)**:
+      - e.g., `/interview-questions/react-js`.
+      - List of "Top 20 [Skill] Questions & Answers".
+      - Accordion or clean list style.
+  2.  **Hiring Process (`app/company/[company]/hiring-process/page.tsx`)**:
+      - e.g., `/company/google/hiring-process`.
+      - Steps timeline (Application -> OA -> Tech Round -> HR).
+  3.  **Comparisons (`app/vs/[slug]/page.tsx`)**:
+      - e.g., `/vs/data-scientist-vs-data-engineer`.
+      - Comparison table (Salary, Skills, Growth).
+
+## 4. Data Handling (`lib/data.ts`)
+- Create a shared data file to mock a database.
+- **`jobs` array:** ~20 sample jobs with varied attributes (Remote, Fresher, High Salary).
+- **`blogPosts` array:** ~10 sample articles with tags and categories.
+- **`filters` constants:** Lists for Locations, Categories, etc.
+
+
+
+**Deliverable:**
+No Backend Needed just frontend wiht Mock Data is enough
