@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X, Sparkles } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { ModeToggle } from "@/components/mode-toggle";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +32,9 @@ export function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/60 backdrop-blur-xl border-b border-white/10 shadow-lg" : "bg-transparent"
+        scrolled 
+          ? "bg-background/80 backdrop-blur-xl border-b border-border shadow-lg" 
+          : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,38 +42,43 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/">
             <a className="flex items-center gap-2 group cursor-pointer">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold font-heading tracking-tight text-white">
+              <span className="text-xl font-bold font-heading tracking-tight text-foreground">
                 JobsAI
               </span>
             </a>
           </Link>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link key={link.name} href={link.href}>
                 <a
-                  className={`text-sm font-medium transition-colors hover:text-blue-400 ${
-                    location === link.href ? "text-blue-400" : "text-gray-300"
+                  className={`text-sm font-medium transition-colors hover:text-primary ${
+                    location === link.href ? "text-primary font-semibold" : "text-muted-foreground"
                   }`}
                 >
                   {link.name}
                 </a>
               </Link>
             ))}
-            <Button className="bg-white text-slate-900 hover:bg-gray-100 font-semibold rounded-full px-6">
-              Post a Job
-            </Button>
+            
+            <div className="flex items-center gap-2 pl-4 border-l border-border">
+              <ModeToggle />
+              <Button className="rounded-full px-6 shadow-md">
+                Post a Job
+              </Button>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-4">
+            <ModeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-300 hover:text-white p-2"
+              className="text-foreground hover:text-primary p-2"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -80,12 +88,12 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-white/10 animate-in slide-in-from-top-5">
+        <div className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border animate-in slide-in-from-top-5">
           <div className="px-4 pt-2 pb-6 space-y-1">
             {navLinks.map((link) => (
               <Link key={link.name} href={link.href}>
                 <a
-                  className="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-md"
+                  className="block px-3 py-3 text-base font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-md"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.name}
@@ -93,7 +101,7 @@ export function Navbar() {
               </Link>
             ))}
             <div className="pt-4">
-              <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">
+              <Button className="w-full font-semibold rounded-lg">
                 Post a Job
               </Button>
             </div>

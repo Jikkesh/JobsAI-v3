@@ -20,36 +20,36 @@ export default function SearchPage() {
   const FilterSection = () => (
     <div className="space-y-8">
       <div>
-        <h3 className="text-lg font-semibold text-white mb-4">Job Type</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">Job Type</h3>
         <div className="space-y-3">
           {["Full-time", "Contract", "Internship", "Freelance"].map((type) => (
             <div key={type} className="flex items-center space-x-2">
-              <Checkbox id={type} className="border-white/20 data-[state=checked]:bg-blue-600" />
-              <Label htmlFor={type} className="text-gray-300">{type}</Label>
+              <Checkbox id={type} className="border-muted-foreground/30 data-[state=checked]:bg-primary" />
+              <Label htmlFor={type} className="text-muted-foreground">{type}</Label>
             </div>
           ))}
         </div>
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-white mb-4">Experience Level</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">Experience Level</h3>
         <div className="space-y-3">
           {["Entry Level", "Mid Level", "Senior", "Lead", "Executive"].map((level) => (
             <div key={level} className="flex items-center space-x-2">
-              <Checkbox id={level} className="border-white/20 data-[state=checked]:bg-blue-600" />
-              <Label htmlFor={level} className="text-gray-300">{level}</Label>
+              <Checkbox id={level} className="border-muted-foreground/30 data-[state=checked]:bg-primary" />
+              <Label htmlFor={level} className="text-muted-foreground">{level}</Label>
             </div>
           ))}
         </div>
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-white mb-4">Salary Range</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-4">Salary Range</h3>
         <div className="space-y-3">
           {["$50k - $100k", "$100k - $150k", "$150k - $200k", "$200k+"].map((range) => (
             <div key={range} className="flex items-center space-x-2">
-              <Checkbox id={range} className="border-white/20 data-[state=checked]:bg-blue-600" />
-              <Label htmlFor={range} className="text-gray-300">{range}</Label>
+              <Checkbox id={range} className="border-muted-foreground/30 data-[state=checked]:bg-primary" />
+              <Label htmlFor={range} className="text-muted-foreground">{range}</Label>
             </div>
           ))}
         </div>
@@ -66,10 +66,10 @@ export default function SearchPage() {
           
           {/* Sidebar - Desktop */}
           <div className="hidden md:block w-64 shrink-0">
-             <div className="sticky top-24 bg-white/5 border border-white/5 rounded-xl p-6 backdrop-blur-sm">
+             <div className="sticky top-24 bg-card border border-border rounded-xl p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-6">
-                   <h2 className="text-xl font-bold text-white">Filters</h2>
-                   <Button variant="ghost" size="sm" className="text-xs text-gray-400 hover:text-white h-auto p-0">Clear All</Button>
+                   <h2 className="text-xl font-bold text-foreground">Filters</h2>
+                   <Button variant="ghost" size="sm" className="text-xs text-muted-foreground hover:text-foreground h-auto p-0">Clear All</Button>
                 </div>
                 <FilterSection />
              </div>
@@ -78,23 +78,23 @@ export default function SearchPage() {
           {/* Main Content */}
           <div className="flex-1">
             {/* Search Header */}
-            <div className="mb-8 bg-white/5 border border-white/5 p-4 rounded-xl flex gap-4 backdrop-blur-sm sticky top-20 z-30 md:static">
+            <div className="mb-8 bg-card border border-border p-4 rounded-xl flex gap-4 shadow-sm sticky top-20 z-30 md:static">
                <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                   <Input 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search for jobs, skills, or companies..." 
-                    className="pl-10 bg-black/20 border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-1 focus-visible:ring-blue-500"
+                    className="pl-10 bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-primary"
                   />
                </div>
                <Sheet>
                   <SheetTrigger asChild>
-                    <Button variant="outline" className="md:hidden border-white/10 text-white">
+                    <Button variant="outline" className="md:hidden border-border text-foreground">
                        <Filter className="w-4 h-4 mr-2" /> Filters
                     </Button>
                   </SheetTrigger>
-                  <SheetContent side="left" className="bg-slate-950 border-white/10 text-white">
+                  <SheetContent side="left" className="bg-background border-border text-foreground">
                      <div className="mt-6">
                         <FilterSection />
                      </div>
@@ -104,7 +104,7 @@ export default function SearchPage() {
 
             {/* Results */}
             <div className="space-y-4">
-               <h2 className="text-white font-semibold mb-4">Showing {filteredJobs.length} jobs</h2>
+               <h2 className="text-foreground font-semibold mb-4">Showing {filteredJobs.length} jobs</h2>
                {filteredJobs.length > 0 ? (
                  <div className="grid grid-cols-1 gap-4">
                    {filteredJobs.map(job => (
@@ -112,8 +112,8 @@ export default function SearchPage() {
                    ))}
                  </div>
                ) : (
-                 <div className="text-center py-20 bg-white/5 rounded-xl border border-white/5">
-                    <p className="text-gray-400">No jobs found matching your criteria.</p>
+                 <div className="text-center py-20 bg-card rounded-xl border border-border">
+                    <p className="text-muted-foreground">No jobs found matching your criteria.</p>
                  </div>
                )}
             </div>
