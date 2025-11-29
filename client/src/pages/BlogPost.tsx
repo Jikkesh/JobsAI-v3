@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { blogPosts } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, Clock, Share2, Twitter, Linkedin, Facebook } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Share2, Twitter, Linkedin, Facebook, User, Tag, ChevronRight } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { useEffect } from "react";
 
@@ -9,6 +9,10 @@ export default function BlogPost() {
   const [, params] = useRoute("/blog/:id");
   const postId = params?.id ? parseInt(params.id) : 0;
   const post = blogPosts.find((p) => p.id === postId);
+
+  const relatedPosts = blogPosts
+    .filter(p => p.id !== postId)
+    .slice(0, 2);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -46,6 +50,7 @@ export default function BlogPost() {
           <div className="flex items-center justify-center gap-6 text-muted-foreground text-sm">
             <span className="flex items-center gap-2"><Calendar className="w-4 h-4" /> {post.date}</span>
             <span className="flex items-center gap-2"><Clock className="w-4 h-4" /> {post.readTime}</span>
+            <span className="flex items-center gap-2"><User className="w-4 h-4" /> By Sarah Jenkins</span>
           </div>
         </header>
 
@@ -78,6 +83,19 @@ export default function BlogPost() {
 
           {/* Content */}
           <div className="col-span-1 lg:col-span-10">
+            
+            {/* Key Takeaways Box */}
+            <div className="bg-secondary/30 border-l-4 border-primary p-6 mb-8 rounded-r-xl">
+              <h3 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                <Tag className="w-5 h-5 text-primary" /> Key Takeaways
+              </h3>
+              <ul className="space-y-2 text-muted-foreground text-sm list-disc ml-4">
+                <li>Understanding the core requirements for modern AI roles.</li>
+                <li>Technical interview preparation strategies that work.</li>
+                <li>Why soft skills are becoming increasingly important in AI.</li>
+              </ul>
+            </div>
+
             <div className="prose prose-lg prose-gray dark:prose-invert max-w-none leading-loose">
               <p className="lead text-xl text-muted-foreground mb-8">
                 {post.excerpt} This article explores the critical skills and strategies needed to succeed in the rapidly evolving field of Artificial Intelligence.
@@ -110,13 +128,34 @@ export default function BlogPost() {
                 Start building projects today. Contribute to open source. Write about what you learn. The community values builders and communicators.
               </p>
             </div>
+            
+            <div className="mt-12 p-6 bg-card rounded-xl border border-border flex items-center gap-4">
+               <div className="w-16 h-16 rounded-full bg-gray-200 overflow-hidden">
+                 <img src="https://i.pravatar.cc/150?u=sarah" alt="Author" className="w-full h-full object-cover" />
+               </div>
+               <div>
+                 <h4 className="font-bold text-foreground">Sarah Jenkins</h4>
+                 <p className="text-sm text-muted-foreground">Senior AI Researcher & Technical Writer</p>
+                 <p className="text-xs text-primary mt-1 cursor-pointer hover:underline">View Profile</p>
+               </div>
+            </div>
 
-            <div className="mt-12 pt-12 border-t border-border flex justify-between items-center">
-              <h4 className="font-bold text-foreground">Share this article</h4>
-              <div className="flex gap-2 lg:hidden">
-                <Button variant="ghost" size="icon"><Twitter className="w-4 h-4" /></Button>
-                <Button variant="ghost" size="icon"><Linkedin className="w-4 h-4" /></Button>
-                <Button variant="ghost" size="icon"><Share2 className="w-4 h-4" /></Button>
+            <div className="mt-12 pt-12 border-t border-border">
+              <h3 className="text-2xl font-bold font-heading mb-6 text-foreground">Related Articles</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {relatedPosts.map(post => (
+                  <Link key={post.id} href={`/blog/${post.id}`}>
+                    <div className="group cursor-pointer rounded-xl overflow-hidden border border-border hover:shadow-lg transition-all bg-card">
+                      <div className="aspect-video overflow-hidden">
+                        <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      </div>
+                      <div className="p-4">
+                        <span className="text-xs font-bold text-primary uppercase mb-2 block">{post.category}</span>
+                        <h4 className="font-bold text-foreground group-hover:text-primary transition-colors">{post.title}</h4>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

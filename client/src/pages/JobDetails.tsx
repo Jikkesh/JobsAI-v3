@@ -2,16 +2,21 @@ import { Navbar } from "@/components/layout/Navbar";
 import { jobs } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Clock, MapPin, DollarSign, CheckCircle, Globe, Share2 } from "lucide-react";
+import { ArrowLeft, Clock, MapPin, DollarSign, CheckCircle, Globe, Share2, User, Briefcase, Award, ArrowRight } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { useEffect, useState } from "react";
 import { ApplicationModal } from "@/components/ApplicationModal";
+import { JobCard } from "@/components/ui/JobCard";
 
 export default function JobDetails() {
   const [, params] = useRoute("/jobs/:id");
   const jobId = params?.id ? parseInt(params.id) : 0;
   const job = jobs.find((j) => j.id === jobId);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
+
+  const relatedJobs = jobs
+    .filter(j => j.category === job?.category && j.id !== job?.id)
+    .slice(0, 3);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -61,12 +66,6 @@ export default function JobDetails() {
               <Button variant="outline" className="flex-1 md:flex-none border-border">
                 <Share2 className="w-4 h-4 mr-2" /> Share
               </Button>
-              <Button 
-                className="flex-1 md:flex-none bg-primary hover:bg-primary/90"
-                onClick={() => setIsApplyModalOpen(true)}
-              >
-                Apply Now
-              </Button>
             </div>
           </div>
 
@@ -93,8 +92,10 @@ export default function JobDetails() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
-            <section>
-              <h2 className="text-xl font-bold font-heading mb-4 text-foreground">About the Role</h2>
+            <section className="glass-card p-6 rounded-xl border border-border">
+              <h2 className="text-xl font-bold font-heading mb-4 text-foreground flex items-center gap-2">
+                <Briefcase className="w-5 h-5 text-primary" /> Role Overview
+              </h2>
               <div className="prose prose-gray dark:prose-invert max-w-none text-muted-foreground leading-relaxed">
                 <p>
                   We are looking for a talented {job.title} to join our team at {job.company}. 
@@ -108,8 +109,10 @@ export default function JobDetails() {
               </div>
             </section>
 
-            <section>
-              <h2 className="text-xl font-bold font-heading mb-4 text-foreground">Key Responsibilities</h2>
+            <section className="glass-card p-6 rounded-xl border border-border">
+              <h2 className="text-xl font-bold font-heading mb-4 text-foreground flex items-center gap-2">
+                <Award className="w-5 h-5 text-primary" /> Key Responsibilities
+              </h2>
               <ul className="space-y-3 text-muted-foreground">
                 {[
                   "Design and implement scalable AI models and pipelines",
@@ -126,8 +129,10 @@ export default function JobDetails() {
               </ul>
             </section>
 
-            <section>
-              <h2 className="text-xl font-bold font-heading mb-4 text-foreground">Requirements</h2>
+            <section className="glass-card p-6 rounded-xl border border-border">
+              <h2 className="text-xl font-bold font-heading mb-4 text-foreground flex items-center gap-2">
+                <User className="w-5 h-5 text-primary" /> Requirements
+              </h2>
               <ul className="space-y-3 text-muted-foreground">
                 {[
                   "Bachelor's or Master's degree in Computer Science or related field",
@@ -143,6 +148,52 @@ export default function JobDetails() {
                 ))}
               </ul>
             </section>
+
+            <section className="glass-card p-6 rounded-xl border border-border">
+              <h2 className="text-xl font-bold font-heading mb-4 text-foreground">Hiring Process</h2>
+              <div className="relative border-l-2 border-border ml-3 space-y-8 py-2">
+                 {[
+                   { title: "Application Review", desc: "Our team reviews your resume and portfolio." },
+                   { title: "Initial Screen", desc: "30-minute call with a recruiter to discuss your background." },
+                   { title: "Technical Assessment", desc: "Take-home challenge or live coding session." },
+                   { title: "Final Interview", desc: "Meet the team and discuss culture fit." },
+                   { title: "Offer", desc: "Welcome to the team!" }
+                 ].map((step, idx) => (
+                   <div key={idx} className="relative pl-8">
+                     <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-background" />
+                     <h3 className="font-bold text-foreground">{step.title}</h3>
+                     <p className="text-sm text-muted-foreground">{step.desc}</p>
+                   </div>
+                 ))}
+              </div>
+            </section>
+            
+            {/* Big Apply Section at Bottom */}
+            <div className="bg-gradient-to-r from-blue-600/10 to-purple-600/10 border border-primary/20 rounded-2xl p-8 text-center space-y-6 backdrop-blur-sm">
+               <h2 className="text-2xl font-bold font-heading text-foreground">Ready to Join {job.company}?</h2>
+               <p className="text-muted-foreground max-w-xl mx-auto">
+                 Don't miss this opportunity to work on world-changing technology. Apply now to start your journey.
+               </p>
+               <Button 
+                className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-14 px-10 text-lg shadow-xl shadow-primary/20 hover:shadow-primary/40 hover:scale-105 transition-all"
+                onClick={() => setIsApplyModalOpen(true)}
+              >
+                Apply for this Position <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
+
+            {/* Related Jobs */}
+            {relatedJobs.length > 0 && (
+              <section className="pt-8 border-t border-border">
+                <h2 className="text-2xl font-bold font-heading mb-6 text-foreground">Similar Jobs</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {relatedJobs.map(job => (
+                    <JobCard key={job.id} job={job} />
+                  ))}
+                </div>
+              </section>
+            )}
+
           </div>
 
           {/* Sidebar */}
@@ -165,13 +216,19 @@ export default function JobDetails() {
                 <li className="flex items-center gap-2">🏠 Remote-First Culture</li>
                 <li className="flex items-center gap-2">🎓 Learning Stipend</li>
               </ul>
-
-              <Button 
-                className="w-full mt-8 bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-12"
-                onClick={() => setIsApplyModalOpen(true)}
-              >
-                Apply for this Job
-              </Button>
+              
+              <div className="mt-8 pt-6 border-t border-border">
+                <p className="text-xs text-muted-foreground text-center mb-4">
+                  Please read the full description before applying to ensure you're a good fit.
+                </p>
+                <Button 
+                  variant="outline"
+                  className="w-full border-border text-muted-foreground hover:text-foreground"
+                  onClick={() => document.querySelector('.lg\\:col-span-2')?.scrollIntoView({ behavior: 'smooth' })}
+                >
+                  Read Description
+                </Button>
+              </div>
             </div>
           </div>
         </div>
